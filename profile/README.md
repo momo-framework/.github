@@ -10,12 +10,18 @@
   <img src="https://img.shields.io/badge/Vue-3.5-42B883?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3.5"/>
   <img src="https://img.shields.io/badge/Nuxt-4-00DC82?style=flat-square&logo=nuxt&logoColor=white" alt="Nuxt 4"/>
   <img src="https://img.shields.io/badge/PHP-8.5-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.5"/>
+  <a href="https://anidzen.com">
+    <img src="https://img.shields.io/badge/website-anidzen.com-blue?style=flat-square" alt="anidzen.com"/>
+  </a>
+  <a href="https://vahe-sargsyan.com">
+    <img src="https://img.shields.io/badge/author-vahe--sargsyan.com-blue?style=flat-square" alt="vahe-sargsyan.com"/>
+  </a>
   <img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey?style=flat-square" alt="License"/>
 
 </div>
 
 <div align="center">
-  <b>A PHP 8.5 framework for modular monoliths on Swoole, and Momo UI, its Vue and Nuxt kit.</b><br/>
+  <b>A PHP 8.5 framework for modular monoliths on Swoole.</b><br/>
   An app of modules with checked boundaries, where the database, cache, queue, logs, files and notifications are always there.
 </div>
 
