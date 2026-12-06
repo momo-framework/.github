@@ -15,8 +15,8 @@
 </div>
 
 <div align="center">
-  <b>Vue- и Nuxt-кит для экранов CRM и PHP-фреймворк под ними.</b><br/>
-  Таблицы, формы и окна с клавиатурой и ARIA, двадцать три языка дизайна в токенах, API на PHP 8.5 и Swoole.
+  <b>PHP 8.5-фреймворк для модульных монолитов на Swoole и Momo UI, его кит на Vue и Nuxt.</b><br/>
+  Приложение из модулей с проверяемыми границами, где база, кеш, очередь, логи, файлы и уведомления есть всегда.
 </div>
 
 <div align="center">
@@ -25,28 +25,38 @@
 
 ---
 
-На Momo Anidzen Labs строит свои продукты, среди них CRM для клиник. Каждый экран и каждый эндпоинт этих продуктов собран из пакетов ниже.
+Momo отдаёт HTTP и JSON из долгоживущих воркеров Swoole. В нём нет шаблонов, браузерных сессий и ассетов: экраны собираются на Momo UI в своём репозитории.
+
+- PostgreSQL или MySQL, Redis, RabbitMQ для очереди, ClickHouse для логов, S3 для файлов, одинаково в каждом приложении
+- Контейнер, маршруты и конфиг компилируются в PHP-файлы при сборке, без рефлексии внутри запроса
+- PHPStan level 10 и `declare(strict_types=1)` в каждом пакете
+
+Первым выкладывается кит, PHP-пакеты следом.
 
 ## Momo UI
 
-- [ui](https://github.com/momo-framework/ui), `@anidzen/momo-ui`: Vue-компоненты для таблиц, форм, окон и каркаса приложения, со стилями из токенов или без стилей через pass-through
-- [ui-themes](https://github.com/momo-framework/ui-themes), `@anidzen/momo-themes`: двадцать три языка дизайна как пресеты токенов, светлая и тёмная схема
-- [ui-motion](https://github.com/momo-framework/ui-motion), `@anidzen/momo-motion`: больше сорока пресетов анимации на GSAP, плавная прокрутка на Lenis
-- [ui-nuxt](https://github.com/momo-framework/ui-nuxt), `@anidzen/momo-nuxt`: токены в серверном HTML, автоимпорт компонентов, цветовая схема из cookie
+- [ui](https://github.com/momo-framework/ui), `@momo-framework/ui`: Vue-компоненты для таблиц, форм, окон и каркаса приложения, со стилями из токенов или без стилей через pass-through
+- [ui-themes](https://github.com/momo-framework/ui-themes), `@momo-framework/themes`: двадцать три языка дизайна как пресеты токенов, светлая и тёмная схема
+- [ui-motion](https://github.com/momo-framework/ui-motion), `@momo-framework/motion`: больше сорока пресетов анимации на GSAP, плавная прокрутка на Lenis
+- [ui-nuxt](https://github.com/momo-framework/ui-nuxt), `@momo-framework/nuxt`: токены в серверном HTML, автоимпорт компонентов, цветовая схема из cookie
 - [ui-docs](https://github.com/momo-framework/ui-docs): рабочий экран CRM, основы каждого пресета и все компоненты
 
 ## Расширения
 
 Живут отдельно от кита: приложение, которому они не нужны, их не грузит.
 
-- [ui-charts](https://github.com/momo-framework/ui-charts), `@anidzen/momo-charts`: графики на ECharts, нарисованные токенами кита
-- [ui-maps](https://github.com/momo-framework/ui-maps), `@anidzen/momo-maps`: карты на MapLibre GL со своим файлом PMTiles, без ключей и сервиса тайлов
-- [ui-media](https://github.com/momo-framework/ui-media), `@anidzen/momo-media`: поле картинки с редактором: кадр, масштаб, поворот, отражение
-- [ui-phone](https://github.com/momo-framework/ui-phone), `@anidzen/momo-phone`: номер телефона со страной, хранится в E.164
+- [ui-charts](https://github.com/momo-framework/ui-charts), `@momo-framework/charts`: графики на ECharts, нарисованные токенами кита
+- [ui-maps](https://github.com/momo-framework/ui-maps), `@momo-framework/maps`: карты на MapLibre GL со своим файлом PMTiles, без ключей и сервиса тайлов
+- [ui-media](https://github.com/momo-framework/ui-media), `@momo-framework/media`: поле картинки с редактором: кадр, масштаб, поворот, отражение
+- [ui-phone](https://github.com/momo-framework/ui-phone), `@momo-framework/phone`: номер телефона со страной, хранится в E.164
 
 ## Фреймворк Momo
 
-Модульный монолит на PHP 8.5 и Swoole: модули с проверяемыми границами, база, кеш, очередь, логи, файлы и уведомления в каждом приложении. Его пакеты переедут сюда после кита.
+Ядро, HTTP на Swoole, маршруты, ORM, очередь, кеш, модули и установщик `momo new`. Пакеты пока не открыты.
+
+## Дизайн
+
+- [design-assets](https://github.com/momo-framework/design-assets): коровка Momo, её цвета, SVG и PNG
 
 ## Вклад
 

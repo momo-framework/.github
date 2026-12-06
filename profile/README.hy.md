@@ -15,8 +15,8 @@
 </div>
 
 <div align="center">
-  <b>Vue և Nuxt հավաքածու CRM էկրանների համար և դրանց հիմքում ընկած PHP ֆրեյմվորքը։</b><br/>
-  Աղյուսակներ, ձևեր և պատուհաններ ստեղնաշարով և ARIA-ով, դիզայնի քսաներեք լեզու թոքեններում, API PHP 8.5-ի և Swoole-ի վրա։
+  <b>PHP 8.5 ֆրեյմվորք մոդուլային մոնոլիտների համար Swoole-ի վրա և Momo UI-ը՝ նրա Vue և Nuxt հավաքածուն։</b><br/>
+  Հավելված ստուգվող սահմաններով մոդուլներից, որտեղ բազան, քեշը, հերթը, լոգերը, ֆայլերը և ծանուցումները միշտ կան։
 </div>
 
 <div align="center">
@@ -25,28 +25,38 @@
 
 ---
 
-Anidzen Labs-ը Momo-ի վրա է կառուցում իր արտադրանքը, այդ թվում՝ CRM կլինիկաների համար։ Այդ արտադրանքի յուրաքանչյուր էկրան և յուրաքանչյուր endpoint հավաքված է ստորև նշված փաթեթներից։
+Momo-ն տալիս է HTTP և JSON Swoole-ի երկարակյաց worker-ներից։ Նրանում չկան շաբլոններ, բրաուզերային սեսիաներ և ասեթներ․ էկրանները կառուցվում են Momo UI-ով իրենց ռեպոզիտորիայում։
+
+- PostgreSQL կամ MySQL, Redis, RabbitMQ հերթի համար, ClickHouse լոգերի համար, S3 ֆայլերի համար, նույնը յուրաքանչյուր հավելվածում
+- Կոնտեյները, երթուղիները և կոնֆիգը կոմպիլյացվում են PHP ֆայլերի build-ի ժամանակ, առանց ռեֆլեքսիայի հարցման ներսում
+- PHPStan level 10 և `declare(strict_types=1)` յուրաքանչյուր փաթեթում
+
+Առաջինը հրապարակվում է հավաքածուն, PHP փաթեթները՝ հետո։
 
 ## Momo UI
 
-- [ui](https://github.com/momo-framework/ui), `@anidzen/momo-ui`: Vue կոմպոնենտներ աղյուսակների, ձևերի, պատուհանների և հավելվածի կմախքի համար, թոքեններով ոճավորված կամ առանց ոճի՝ pass-through-ով
-- [ui-themes](https://github.com/momo-framework/ui-themes), `@anidzen/momo-themes`: դիզայնի քսաներեք լեզու՝ որպես թոքենների պրեսեթներ, լուսավոր և մուգ
-- [ui-motion](https://github.com/momo-framework/ui-motion), `@anidzen/momo-motion`: շարժման քառասունից ավելի պրեսեթ GSAP-ի վրա, սահուն ոլորում Lenis-ի վրա
-- [ui-nuxt](https://github.com/momo-framework/ui-nuxt), `@anidzen/momo-nuxt`: թոքենները սերվերային HTML-ում, կոմպոնենտների ավտոներմուծում, գունային սխեման cookie-ից
+- [ui](https://github.com/momo-framework/ui), `@momo-framework/ui`: Vue կոմպոնենտներ աղյուսակների, ձևերի, պատուհանների և հավելվածի կմախքի համար, թոքեններով ոճավորված կամ առանց ոճի՝ pass-through-ով
+- [ui-themes](https://github.com/momo-framework/ui-themes), `@momo-framework/themes`: դիզայնի քսաներեք լեզու՝ որպես թոքենների պրեսեթներ, լուսավոր և մուգ
+- [ui-motion](https://github.com/momo-framework/ui-motion), `@momo-framework/motion`: շարժման քառասունից ավելի պրեսեթ GSAP-ի վրա, սահուն ոլորում Lenis-ի վրա
+- [ui-nuxt](https://github.com/momo-framework/ui-nuxt), `@momo-framework/nuxt`: թոքենները սերվերային HTML-ում, կոմպոնենտների ավտոներմուծում, գունային սխեման cookie-ից
 - [ui-docs](https://github.com/momo-framework/ui-docs): աշխատող CRM էկրան, յուրաքանչյուր պրեսեթի հիմքերը և բոլոր կոմպոնենտները
 
 ## Ընդլայնումներ
 
 Դրանք ապրում են հավաքածուից առանձին, և հավելվածը, որին դրանք պետք չեն, դրանք չի բեռնում։
 
-- [ui-charts](https://github.com/momo-framework/ui-charts), `@anidzen/momo-charts`: գրաֆիկներ ECharts-ի վրա՝ հավաքածուի թոքեններով
-- [ui-maps](https://github.com/momo-framework/ui-maps), `@anidzen/momo-maps`: քարտեզներ MapLibre GL-ի վրա՝ սեփական PMTiles ֆայլով, առանց բանալիների և տայլերի ծառայության
-- [ui-media](https://github.com/momo-framework/ui-media), `@anidzen/momo-media`: նկարի դաշտ խմբագրիչով՝ կադր, մասշտաբ, պտույտ, արտացոլում
-- [ui-phone](https://github.com/momo-framework/ui-phone), `@anidzen/momo-phone`: հեռախոսահամար երկրով, պահվում է E.164 ձևաչափով
+- [ui-charts](https://github.com/momo-framework/ui-charts), `@momo-framework/charts`: գրաֆիկներ ECharts-ի վրա՝ հավաքածուի թոքեններով
+- [ui-maps](https://github.com/momo-framework/ui-maps), `@momo-framework/maps`: քարտեզներ MapLibre GL-ի վրա՝ սեփական PMTiles ֆայլով, առանց բանալիների և տայլերի ծառայության
+- [ui-media](https://github.com/momo-framework/ui-media), `@momo-framework/media`: նկարի դաշտ խմբագրիչով՝ կադր, մասշտաբ, պտույտ, արտացոլում
+- [ui-phone](https://github.com/momo-framework/ui-phone), `@momo-framework/phone`: հեռախոսահամար երկրով, պահվում է E.164 ձևաչափով
 
 ## Momo ֆրեյմվորք
 
-Մոդուլային մոնոլիտ PHP 8.5-ի և Swoole-ի վրա՝ ստուգվող սահմաններով մոդուլներ, և բազան, քեշը, հերթը, լոգերը, ֆայլերը և ծանուցումները յուրաքանչյուր հավելվածում։ Դրա փաթեթները կտեղափոխվեն այստեղ հավաքածուից հետո։
+Միջուկ, HTTP Swoole-ի վրա, երթուղիներ, ORM, հերթ, քեշ, մոդուլներ և `momo new` տեղադրիչը։ Փաթեթները դեռ բաց չեն։
+
+## Դիզայն
+
+- [design-assets](https://github.com/momo-framework/design-assets): Momo-ի կովը, նրա գույները, SVG և PNG
 
 ## Ներդրում
 
